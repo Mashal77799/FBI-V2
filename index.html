@@ -1,1 +1,129 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FBI Operations System</title>
+<style>
+body {margin:0;font-family:Tajawal, sans-serif;background:#0b0f14;color:#fff}
+header {background:#111;padding:15px;text-align:center;font-size:20px;letter-spacing:2px}
+nav {display:flex;gap:10px;justify-content:center;background:#0f141a;padding:10px}
+nav button {background:#1a222c;border:none;color:#fff;padding:10px 15px;cursor:pointer}
+nav button:hover {background:#2c3947}
+.section {display:none;padding:20px}
+.active {display:block}
+.card {background:#121821;padding:15px;margin:10px 0;border-radius:8px}
+input, select {padding:8px;margin:5px 0;width:100%;background:#0f141a;border:1px solid #333;color:#fff}
+button.add {background:#1e90ff;border:none;padding:10px;color:#fff;margin-top:10px;cursor:pointer}
+.list {margin-top:15px}
+.item {background:#1a222c;padding:10px;margin:5px 0;border-radius:6px}
+</style>
+</head>
+<body><header>FBI OPERATIONS SYSTEM</header><nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('cases')">Cases</button>
+<button onclick="show('investigations')">Investigations</button>
+<button onclick="show('operations')">Operations</button>
+<button onclick="show('personnel')">Personnel</button>
+<button onclick="show('wanted')">Wanted</button>
+</nav><div id="dashboard" class="section active">
+<h2>لوحة التحكم</h2>
+<div class="card">عدد القضايا: <span id="casesCount">0</span></div>
+<div class="card">عدد العمليات: <span id="opsCount">0</span></div>
+<div class="card">عدد الأفراد: <span id="persCount">0</span></div>
+</div><div id="cases" class="section">
+<h2>القضايا</h2>
+<input id="caseName" placeholder="اسم القضية">
+<select id="caseType">
+<option>جنائية</option>
+<option>أمن دولة</option>
+<option>إلكترونية</option>
+<option>مالية</option>
+</select>
+<button class="add" onclick="addCase()">إضافة قضية</button>
+<div class="list" id="casesList"></div>
+</div><div id="investigations" class="section">
+<h2>التحقيقات</h2>
+<input id="invName" placeholder="اسم التحقيق">
+<input id="invCase" placeholder="مرتبط بقضية">
+<button class="add" onclick="addInv()">إضافة تحقيق</button>
+<div class="list" id="invList"></div>
+</div><div id="operations" class="section">
+<h2>العمليات</h2>
+<input id="opName" placeholder="اسم العملية">
+<select id="opType">
+<option>مداهمة</option>
+<option>متابعة</option>
+<option>إلقاء قبض</option>
+</select>
+<button class="add" onclick="addOp()">إضافة عملية</button>
+<div class="list" id="opList"></div>
+</div><div id="personnel" class="section">
+<h2>الأفراد</h2>
+<input id="perName" placeholder="الاسم">
+<select id="perRank">
+<option>Agent</option>
+<option>Senior</option>
+<option>Commander</option>
+</select>
+<button class="add" onclick="addPer()">إضافة فرد</button>
+<div class="list" id="perList"></div>
+</div><div id="wanted" class="section">
+<h2>المطلوبين</h2>
+<input id="wanName" placeholder="الاسم">
+<select id="wanLevel">
+<option>منخفض</option>
+<option>متوسط</option>
+<option>عالي</option>
+</select>
+<button class="add" onclick="addWan()">إضافة مطلوب</button>
+<div class="list" id="wanList"></div>
+</div><script>
+function show(id){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
 
+let cases=0, ops=0, pers=0;
+
+function addCase(){
+let name=document.getElementById('caseName').value;
+let type=document.getElementById('caseType').value;
+if(!name) return;
+cases++;
+document.getElementById('casesCount').innerText=cases;
+document.getElementById('casesList').innerHTML += `<div class="item">${name} - ${type}</div>`;
+}
+
+function addInv(){
+let name=document.getElementById('invName').value;
+let c=document.getElementById('invCase').value;
+if(!name) return;
+document.getElementById('invList').innerHTML += `<div class="item">${name} (قضية: ${c})</div>`;
+}
+
+function addOp(){
+let name=document.getElementById('opName').value;
+let type=document.getElementById('opType').value;
+if(!name) return;
+ops++;
+document.getElementById('opsCount').innerText=ops;
+document.getElementById('opList').innerHTML += `<div class="item">${name} - ${type}</div>`;
+}
+
+function addPer(){
+let name=document.getElementById('perName').value;
+let rank=document.getElementById('perRank').value;
+if(!name) return;
+pers++;
+document.getElementById('persCount').innerText=pers;
+document.getElementById('perList').innerHTML += `<div class="item">${name} - ${rank}</div>`;
+}
+
+function addWan(){
+let name=document.getElementById('wanName').value;
+let level=document.getElementById('wanLevel').value;
+if(!name) return;
+document.getElementById('wanList').innerHTML += `<div class="item">${name} - خطورة: ${level}</div>`;
+}
+</script></body>
+</html>
